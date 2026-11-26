@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -33,8 +32,7 @@ export function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
 
-    const onKey = (e: KeyboardEvent) =>
-      e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
 
     window.addEventListener("keydown", onKey);
 
@@ -91,9 +89,7 @@ export function Header() {
               aria-disabled="true"
               className={cn(
                 "ml-4 inline-flex cursor-default select-none items-center rounded-full px-5 py-2 text-sm font-semibold",
-                solid
-                  ? "bg-night text-ivory"
-                  : "bg-champagne text-night",
+                solid ? "bg-night text-ivory" : "bg-champagne text-night",
               )}
             >
               Nous soutenir
@@ -109,8 +105,10 @@ export function Header() {
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             className={cn(
               "relative z-[60] inline-flex size-12 items-center justify-center rounded-full border transition-colors xl:hidden",
-              solid ? "border-night/20 text-night" : "border-ivory/40 text-ivory",
-              open && "border-ivory/40 text-ivory",
+              solid
+                ? "border-night/20 text-night"
+                : "border-ivory/40 text-ivory",
+              open && "border-night/20 bg-ivory text-night hover:bg-night/5",
             )}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -131,6 +129,14 @@ export function Header() {
             transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-night px-[clamp(1.25rem,6vw,3rem)] pb-10 pt-28 xl:hidden"
           >
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer le menu"
+              className="absolute right-[clamp(1.25rem,6vw,3rem)] top-24 z-[56] inline-flex size-12 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:bg-ivory/10"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
             <nav
               aria-label="Navigation mobile"
               className="flex flex-1 flex-col justify-center gap-1"
