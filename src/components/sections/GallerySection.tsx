@@ -12,9 +12,20 @@ export function GallerySection() {
     <section className="section bg-sand" aria-labelledby="galerie-titre">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading number="05" label="Galerie" title={<span id="galerie-titre">Madagascar, regards et lumières.</span>} />
-          <Reveal>
+          <SectionHeading
+            number="05"
+            label="Galerie"
+            title={
+              <span id="galerie-titre">Madagascar, regards et lumières.</span>
+            }
+          />
+          {/* <Reveal>
             <Button to="/galerie" variant="outline">
+              Toute la galerie
+            </Button>
+          </Reveal> */}
+          <Reveal>
+            <Button variant="outline" disabled arrow={false}>
               Toute la galerie
             </Button>
           </Reveal>
@@ -23,7 +34,12 @@ export function GallerySection() {
           <MasonryGallery items={HOME_GALLERY} onOpen={setOpen} />
         </div>
       </div>
-      <Lightbox items={HOME_GALLERY} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+      <Lightbox
+        items={HOME_GALLERY}
+        index={open}
+        onClose={() => setOpen(null)}
+        onChange={setOpen}
+      />
     </section>
   );
 }
