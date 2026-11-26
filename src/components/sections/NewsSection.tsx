@@ -10,9 +10,20 @@ export function NewsSection() {
     <section className="section bg-ivory" aria-labelledby="actus-titre">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading number="07" label="Actualités" title={<span id="actus-titre">Les nouvelles de l'association.</span>} />
-          <Reveal>
+          <SectionHeading
+            number="07"
+            label="Actualités"
+            title={
+              <span id="actus-titre">Les nouvelles de l'association.</span>
+            }
+          />
+          {/*  <Reveal>
             <Button to="/actualites" variant="outline">
+              Toutes les actualités
+            </Button>
+          </Reveal> */}
+          <Reveal>
+            <Button variant="outline" disabled arrow={false}>
               Toutes les actualités
             </Button>
           </Reveal>
